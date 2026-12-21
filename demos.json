@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "demos": [
+    {
+      "id": 1437911640,
+      "repo": "canopy",
+      "url": "https://project-demos.alx21.chatgpt.site/canopy/",
+      "name": "Canopy",
+      "task": "Cover a shift when the supervisor calls out",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1437912067,
+      "repo": "threshold",
+      "url": "https://project-demos.alx21.chatgpt.site/threshold/",
+      "name": "Threshold",
+      "task": "Compare a route with your access needs",
+      "category": "Accessibility"
+    },
+    {
+      "id": 1437968088,
+      "repo": "pivot",
+      "url": "https://project-demos.alx21.chatgpt.site/pivot/",
+      "name": "Pivot",
+      "task": "Test the doorway with your own measurements",
+      "category": "Accessibility"
+    },
+    {
+      "id": 1409799708,
+      "repo": "bywhom",
+      "url": "https://project-demos.alx21.chatgpt.site/bywhom/",
+      "name": "ByWhom Chrome extension",
+      "task": "Separate the author from the original publisher",
+      "category": "Media & design"
+    },
+    {
+      "id": 1437910902,
+      "repo": "lattice",
+      "url": "https://project-demos.alx21.chatgpt.site/lattice/",
+      "name": "Lattice",
+      "task": "Review what changed between two course editions",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1437911220,
+      "repo": "weave",
+      "url": "https://project-demos.alx21.chatgpt.site/weave/",
+      "name": "Weave",
+      "task": "Resolve competing edits to the same note",
+      "category": "Data & files"
+    },
+    {
+      "id": 1391456090,
+      "repo": "bugbix",
+      "url": "https://project-demos.alx21.chatgpt.site/bugbix/",
+      "name": "Bugbix",
+      "task": "Check whether a test catches a pricing bug",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1368901805,
+      "repo": "embedledger",
+      "url": "https://project-demos.alx21.chatgpt.site/embedledger/",
+      "name": "EmbedLedger",
+      "task": "Spot a change that leaves file size untouched",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1437911431,
+      "repo": "seed",
+      "url": "https://project-demos.alx21.chatgpt.site/seed/",
+      "name": "Seed",
+      "task": "Shrink a test case while keeping the failure",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1437909871,
+      "repo": "hush",
+      "url": "https://project-demos.alx21.chatgpt.site/hush/",
+      "name": "Hush",
+      "task": "Follow an offline edit through a backup restore",
+      "category": "Data & files"
+    },
+    {
+      "id": 1437911827,
+      "repo": "reach",
+      "url": "https://project-demos.alx21.chatgpt.site/reach/",
+      "name": "Reach",
+      "task": "Find the key press that blocks a player",
+      "category": "Accessibility"
+    },
+    {
+      "id": 1437909543,
+      "repo": "ferry",
+      "url": "https://project-demos.alx21.chatgpt.site/ferry/",
+      "name": "Ferry",
+      "task": "Find a description lost in a calendar move",
+      "category": "Data & files"
+    },
+    {
+      "id": 1498679505,
+      "repo": "venue-airflow-pipeline",
+      "url": "https://project-demos.alx21.chatgpt.site/venue-airflow-pipeline/",
+      "name": "Venue settlement pipeline",
+      "task": "Balance a batch of event payouts",
+      "category": "Data & files"
+    },
+    {
+      "id": 1498679407,
+      "repo": "venue-data-warehouse",
+      "url": "https://project-demos.alx21.chatgpt.site/venue-data-warehouse/",
+      "name": "Venue data warehouse",
+      "task": "Compare arena revenue and attendance",
+      "category": "Data & files"
+    },
+    {
+      "id": 1498679598,
+      "repo": "venue-identity-resolution",
+      "url": "https://project-demos.alx21.chatgpt.site/venue-identity-resolution/",
+      "name": "Venue identity resolution",
+      "task": "Decide which theater listings need review",
+      "category": "Data & files"
+    },
+    {
+      "id": 1498641219,
+      "repo": "venue-recovery-lab",
+      "url": "https://project-demos.alx21.chatgpt.site/venue-recovery-lab/",
+      "name": "Venue recovery checks",
+      "task": "Check a restored concert calendar for damage",
+      "category": "Data & files"
+    },
+    {
+      "id": 1498648826,
+      "repo": "m365-ad-admin-lab",
+      "url": "https://project-demos.alx21.chatgpt.site/m365-ad-admin-lab/",
+      "name": "Microsoft 365 & Active Directory Administration Lab",
+      "task": "Reassign two licenses through a staff change",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1370846758,
+      "repo": "iris-workbench",
+      "url": "https://project-demos.alx21.chatgpt.site/iris-workbench/",
+      "name": "IRIS Workbench",
+      "task": "Inspect six events in a sample application",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1443836969,
+      "repo": "policy-desk",
+      "url": "https://project-demos.alx21.chatgpt.site/policy-desk/",
+      "name": "Policy Desk",
+      "task": "Find the policy behind a leave answer",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1388492027,
+      "repo": "lmstudio-local-ops-brief",
+      "url": "https://project-demos.alx21.chatgpt.site/lmstudio-local-ops-brief/",
+      "name": "Operations Brief with LM Studio",
+      "task": "Check a shift handoff against the original note",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1388469764,
+      "repo": "rtx-local-llm-lab",
+      "url": "https://project-demos.alx21.chatgpt.site/rtx-local-llm-lab/",
+      "name": "RTX Local LLM Lab",
+      "task": "Compare cold and warm model requests",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1397236012,
+      "repo": "cinemastamps",
+      "url": "https://project-demos.alx21.chatgpt.site/cinemastamps/",
+      "name": "Cinemastamps",
+      "task": "Stamp a timeline and revisit a review note",
+      "category": "Media & design"
+    },
+    {
+      "id": 1473639865,
+      "repo": "CueKeeper",
+      "url": "https://project-demos.alx21.chatgpt.site/cuekeeper/",
+      "name": "CueKeeper",
+      "task": "Run a cue sequence with a disconnected controller",
+      "category": "Media & design"
+    },
+    {
+      "id": 1437910254,
+      "repo": "splice",
+      "url": "https://project-demos.alx21.chatgpt.site/splice/",
+      "name": "Splice",
+      "task": "Move review notes across two edits",
+      "category": "Media & design"
+    },
+    {
+      "id": 1437910399,
+      "repo": "mosaic",
+      "url": "https://project-demos.alx21.chatgpt.site/mosaic/",
+      "name": "Mosaic",
+      "task": "Trace one illustration to its shared credits",
+      "category": "Media & design"
+    },
+    {
+      "id": 1425147993,
+      "repo": "photo-migration-checker",
+      "url": "https://project-demos.alx21.chatgpt.site/photo-migration-checker/",
+      "name": "Photo Migration Checker",
+      "task": "Catch a photo mismatch behind a familiar filename",
+      "category": "Data & files"
+    },
+    {
+      "id": 1391549058,
+      "repo": "zero",
+      "url": "https://project-demos.alx21.chatgpt.site/zero/",
+      "name": "Zero",
+      "task": "Preview a fictional folder without touching real files",
+      "category": "Data & files"
+    },
+    {
+      "id": 1356821385,
+      "repo": "flo",
+      "url": "https://project-demos.alx21.chatgpt.site/flo/",
+      "name": "Flo",
+      "task": "Adjust an estimate and see what happens to margin",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1362227284,
+      "repo": "kind",
+      "url": "https://project-demos.alx21.chatgpt.site/kind/",
+      "name": "Kind",
+      "task": "Fill a volunteer shift from invitation to acceptance",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1373953953,
+      "repo": "Market",
+      "url": "https://project-demos.alx21.chatgpt.site/market/",
+      "name": "Market",
+      "task": "Compare three fictional listings",
+      "category": "Community & play"
+    },
+    {
+      "id": 1416505037,
+      "repo": "source-trail",
+      "url": "https://project-demos.alx21.chatgpt.site/source-trail/",
+      "name": "Source Trail",
+      "task": "Follow an answer back to its quoted passage",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1442398473,
+      "repo": "pocket-curator",
+      "url": "https://project-demos.alx21.chatgpt.site/pocket-curator/",
+      "name": "Pocket Curator",
+      "task": "Explore a miniature garden exhibit",
+      "category": "Community & play"
+    },
+    {
+      "id": 1372536013,
+      "repo": "coursekin",
+      "url": "https://project-demos.alx21.chatgpt.site/coursekin/",
+      "name": "Coursekin",
+      "task": "Ask a question about the Biology 101 syllabus",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1362216426,
+      "repo": "cove",
+      "url": "https://project-demos.alx21.chatgpt.site/cove/",
+      "name": "Cove",
+      "task": "Turn project notes into an assistant handoff",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1362209689,
+      "repo": "tally",
+      "url": "https://project-demos.alx21.chatgpt.site/tally/",
+      "name": "Tally",
+      "task": "Trace a parcel lookup from start to finish",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1376457200,
+      "repo": "protest",
+      "url": "https://project-demos.alx21.chatgpt.site/protest/",
+      "name": "PROTEST.",
+      "task": "Edit a flier and see what stays private",
+      "category": "Media & design"
+    },
+    {
+      "id": 1375346346,
+      "repo": "community-board",
+      "url": "https://project-demos.alx21.chatgpt.site/community-board/",
+      "name": "Community Board",
+      "task": "Try a reply before publishing anything",
+      "category": "Community & play"
+    },
+    {
+      "id": 1377761759,
+      "repo": "dumbdown",
+      "url": "https://project-demos.alx21.chatgpt.site/dumbdown/",
+      "name": "dumbdown",
+      "task": "See why only the last keystroke gets saved",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1372514192,
+      "repo": "twofold",
+      "url": "https://project-demos.alx21.chatgpt.site/twofold/",
+      "name": "Twofold",
+      "task": "Test two explanations of a percentage change",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1372522790,
+      "repo": "elefun",
+      "url": "https://project-demos.alx21.chatgpt.site/elefun/",
+      "name": "Elefun",
+      "task": "Calculate the points for a multi-catch scoop",
+      "category": "Community & play"
+    },
+    {
+      "id": 1372498092,
+      "repo": "hungryhippos",
+      "url": "https://project-demos.alx21.chatgpt.site/hungryhippos/",
+      "name": "Hungry Hippos",
+      "task": "Score a round and check the remaining marbles",
+      "category": "Community & play"
+    },
+    {
+      "id": 1386853944,
+      "repo": "picture-book",
+      "url": "https://picture-book-studio.alx21.chatgpt.site/",
+      "name": "Picture Book",
+      "task": "Edit a spread in the sample picture book",
+      "category": "Media & design"
+    },
+    {
+      "id": 1351770718,
+      "repo": "relay-webmcp",
+      "url": "https://relay.alx21.chatgpt.site/",
+      "name": "Relay",
+      "task": "Explore the example workspace",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1362226599,
+      "repo": "sift",
+      "url": "https://sift-docs.alx21.chatgpt.site/#example",
+      "name": "Sift",
+      "task": "Find the retry delay in the sample SDK",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1378585251,
+      "repo": "desert-strike",
+      "url": "https://desert-strike.alx21.chatgpt.site/",
+      "name": "Desert Strike",
+      "task": "Choose a mission from the flight briefing",
+      "category": "Community & play"
+    },
+    {
+      "id": 1353175358,
+      "repo": "friction-webmcp",
+      "url": "https://friction.alx21.chatgpt.site/#load-example",
+      "name": "Friction",
+      "task": "Compare an example pair of interfaces",
+      "category": "Media & design"
+    },
+    {
+      "id": 1350110888,
+      "repo": "volt-webmcp",
+      "url": "https://volt.alx21.chatgpt.site/",
+      "name": "Volt",
+      "task": "Change the starting charge and rebuild the sample trip",
+      "category": "Data & files"
+    },
+    {
+      "id": 1415182390,
+      "repo": "roomshift",
+      "url": "https://roomshift-vr.alx21.chatgpt.site/",
+      "name": "Roomshift",
+      "task": "Rearrange six pieces of furniture",
+      "category": "Media & design"
+    },
+    {
+      "id": 1373820405,
+      "repo": "lazer",
+      "url": "https://lazer.alx21.chatgpt.site/",
+      "name": "Lazer",
+      "task": "Try a fictional trade",
+      "category": "Data & files"
+    },
+    {
+      "id": 1367878510,
+      "repo": "rust-cve-sniffer",
+      "url": "https://rust-cve-sniffer.alx21.chatgpt.site/",
+      "name": "Rust CVE Sniffer",
+      "task": "Check a sample Cargo.lock file",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1384787808,
+      "repo": "vibe-beasts",
+      "url": "https://vibe-beasts.alx21.chatgpt.site/",
+      "name": "Vibe Beasts",
+      "task": "Pick a starter and set up a game",
+      "category": "Community & play"
+    },
+    {
+      "id": 1351113302,
+      "repo": "compass-webmcp",
+      "url": "https://compass-control-plane.alx21.chatgpt.site/",
+      "name": "Compass",
+      "task": "Explore the 21 items in Project Atlas",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1351757124,
+      "repo": "outpost-webmcp",
+      "url": "https://outpost-webmcp.alx21.chatgpt.site/",
+      "name": "Outpost",
+      "task": "Load a sample security dashboard",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1362217969,
+      "repo": "broker",
+      "url": "https://broker-access.alx21.chatgpt.site/#playground",
+      "name": "Broker",
+      "task": "Try a fictional account access request",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1362214121,
+      "repo": "latch",
+      "url": "https://latch-studio.alx21.chatgpt.site/#example",
+      "name": "Latch",
+      "task": "Search a sample catalog for a desk lamp",
+      "category": "Data & files"
+    },
+    {
+      "id": 1368036971,
+      "repo": "safe",
+      "url": "https://safe.alx21.chatgpt.site/#example",
+      "name": "Safe",
+      "task": "Explore the sample café WiFi report",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1351156432,
+      "repo": "pulse-webmcp",
+      "url": "https://pulse.alx21.chatgpt.site/repairs?source=examples&query=CFI-ZCT",
+      "name": "Pulse",
+      "task": "Compare the two CFI-ZCT repair cases",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1416362076,
+      "repo": "showwindow-vegas",
+      "url": "https://agammann.github.io/showwindow-vegas/",
+      "name": "Showwindow Vegas",
+      "task": "Plan a visit to a Las Vegas card show",
+      "category": "Community & play"
+    },
+    {
+      "id": 1355161575,
+      "repo": "tandem-webmcp",
+      "url": "https://tandem-listening-lab.alx21.chatgpt.site/#workspace",
+      "name": "Tandem",
+      "task": "Load the demo audio in the listening lab",
+      "category": "Media & design"
+    },
+    {
+      "id": 1362214222,
+      "repo": "dove",
+      "url": "https://dove-paperwork.alx21.chatgpt.site/workspace/#example",
+      "name": "Dove",
+      "task": "Compare an invoice with its supporting evidence",
+      "category": "Work & teams"
+    },
+    {
+      "id": 1399088161,
+      "repo": "blossom-math-town",
+      "url": "https://agammann.github.io/blossom-math-town/#count",
+      "name": "Blossom Math Town",
+      "task": "Start the Counting Garden lesson",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1355021716,
+      "repo": "prism-webmcp",
+      "url": "https://prism.alx21.chatgpt.site/#report",
+      "name": "Prism",
+      "task": "Inspect the evidence behind an evaluation",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1377725662,
+      "repo": "protest-example",
+      "url": "https://agammann.github.io/protest-example/",
+      "name": "Protest Example",
+      "task": "Compare a fictional event before and after cancellation",
+      "category": "Community & play"
+    },
+    {
+      "id": 1362206544,
+      "repo": "basic",
+      "url": "https://basic-agent-tools.alx21.chatgpt.site/?q=keyless+web+search",
+      "name": "Basic",
+      "task": "Find a web search tool that needs no key",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1351009808,
+      "repo": "scout-webmcp",
+      "url": "https://scout-webmcp-2026.alx21.chatgpt.site/",
+      "name": "Scout",
+      "task": "Lower a sample listing budget by one cent",
+      "category": "Data & files"
+    },
+    {
+      "id": 1373791852,
+      "repo": "neon",
+      "url": "https://neon.alx21.chatgpt.site/",
+      "name": "Neon",
+      "task": "Explore a fictional ETH/USDT market",
+      "category": "Data & files"
+    },
+    {
+      "id": 1372489727,
+      "repo": "tldr",
+      "url": "https://terms-tldr.alx21.chatgpt.site/",
+      "name": "TLDR",
+      "task": "Read the CloudNotebook sample terms",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1367963285,
+      "repo": "not-hotdog",
+      "url": "https://not-hotdog.alx21.chatgpt.site/",
+      "name": "Not Hotdog",
+      "task": "Try classifying a photo in the browser",
+      "category": "AI & learning"
+    }
+  ]
+}
