@@ -1,0 +1,92 @@
+name: Sync demos
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync_demos.py
+      - scripts/test_sync_demos.py
+      - .github/workflows/sync-demos.yml
+
+permissions: {}
+concurrency:
+  group: sync-demos-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'agammann/agammann' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      profile: ${{ steps.files.outputs.profile }}
+      feed: ${{ steps.files.outputs.feed }}
+      health: ${{ steps.files.outputs.health }}
+      changed: ${{ steps.files.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Use the runner's Chrome
+        run: |
+          google-chrome --version
+          python3 -m venv "$RUNNER_TEMP/demo-env"
+          "$RUNNER_TEMP/demo-env/bin/python" -m pip install --only-binary=:all: playwright==1.62.0
+          echo "$RUNNER_TEMP/demo-env/bin" >> "$GITHUB_PATH"
+      - run: python scripts/test_sync_demos.py
+      - run: python scripts/sync_demos.py --monthly
+        env:
+          DEMO_API_TOKEN: ${{ github.token }}
+      - id: files
+        shell: bash
+        run: |
+          if [[ -n $(git status --porcelain -- README.md demos.json demo-health.json) ]]; then
+            {
+              echo "profile=$(base64 -w0 README.md)"
+              echo "feed=$(base64 -w0 demos.json)"
+              echo "health=$(base64 -w0 demo-health.json)"
+              echo "changed=yes"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: sync
+    if: github.repository == 'agammann/agammann' && github.ref == 'refs/heads/main' && needs.sync.outputs.changed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Commit only the generated files
+        id: commit
+        env:
+          PROFILE: ${{ needs.sync.outputs.profile }}
+          FEED: ${{ needs.sync.outputs.feed }}
+          HEALTH: ${{ needs.sync.outputs.health }}
+        run: |
+          printf %s "${PROFILE:?}" | base64 -d > README.md
+          printf %s "${FEED:?}" | base64 -d > demos.json
+          printf %s "${HEALTH:?}" | base64 -d > demo-health.json
+          git add -- README.md demos.json demo-health.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Refresh demo directory'
+            echo 'push=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Push only a fast-forward
+        if: steps.commit.outputs.push == 'yes'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          export AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.followRedirects=false --config-env=http.https://github.com/.extraheader=AUTH \
+            push https://github.com/agammann/agammann.git HEAD:refs/heads/main
