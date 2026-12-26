@@ -126,6 +126,35 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(row["category"], "Code & testing")
         self.assertEqual(row["task"], "Try project-9 in your browser")
 
+    def test_parenthesized_destinations(self):
+        url = "https://studio.example.org/view(v2)/"
+        nested = url + "?mix=(a(b)c)&amp;x=1#run"
+        for md, expected in [
+            (f"[Live demo]({url})", url),
+            (f'[Open demo](<{url}> "Studio")', url),
+            (f'[Try Studio]({nested} "Mix (demo)")', nested.replace("&amp;", "&")),
+            (f'[Notes](https://example.org/ "[Demo](https://example.org/)") [Demo]({url})', url),
+            (f"[Demo]({url}docs/)\n[Demo](https://studio.example.org/broken(v2)\n[Demo]({url})", url),
+        ]:
+            check = Mock(return_value="ok")
+            with self.subTest(md=md), patch.object(s, "readme_for", return_value=md):
+                row = s.discover(repo(9), set(), check)
+                check.assert_called_once_with(expected, "project-9")
+                self.assertEqual(row["url"], expected)
+
+    def test_fenced_examples(self):
+        sample = '[Demo](https://sample.example.org/)\n<!-- demo {"name":"Example"} -->'
+        url = "https://studio.example.org/"
+        real = f'[Demo]({url})\n<!-- demo {{"name":"Studio"}} -->'
+        for block in [f"~~~md\n{sample}\n~~~", f"   ````md\n```\n~~~\n{sample}\n  `````"]:
+            check = Mock(return_value="ok")
+            with self.subTest(block=block), patch.object(s, "readme_for", return_value=block + "\n" + real):
+                row = s.discover(repo(9), set(), check)
+                check.assert_called_once_with(url, "project-9")
+                self.assertEqual(row["name"], "Studio")
+        with patch.object(s, "readme_for", return_value="~~~md\n" + sample):
+            self.assertIsNone(s.discover(repo(9), set(), Mock(side_effect=AssertionError)))
+
     def test_custom_label_for_own_directory_demo(self):
         url = f"https://{s.SITE}/boot-budget/"
         md = f"""[Related project]({url.rstrip('/')}-extra/)

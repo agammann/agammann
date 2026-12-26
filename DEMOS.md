@@ -14,6 +14,8 @@ The [GitHub profile](https://github.com/agammann) counts the same demos that the
 
 3. Wait for the next sync or choose **Actions → Sync demos → Run workflow** on `main`. It is scheduled for 00:23, 06:23, 12:23 and 18:23 UTC and also runs on changes to its scripts or workflow on `main`. No profile edit is needed. If the demo fails validation, fix it in the project and the next run will retry it.
 
+Keep demo links and metadata outside fenced code blocks. URLs can include balanced parentheses, as in `[Live demo](https://studio.example.org/view(v2)/)` or `[Live demo](<https://studio.example.org/view(v2)/>)`.
+
 The sync tries inline Markdown links in README order. It recognizes **Demo**, **Open demo**, **Live demo**, **Interactive demo** and **Try …**. A link to `https://project-demos.alx21.chatgpt.site/<repo>/` can use any label when the path matches the repository name. The sync then tries the About website and the standard project URL if GitHub Pages is enabled.
 
 Use a direct, public URL with no credentials. A signed-out visitor should see meaningful controls with working event handlers. Avoid landing pages, documentation, downloads and login prompts.
