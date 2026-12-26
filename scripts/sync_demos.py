@@ -333,11 +333,51 @@ def readme_for(repo):
     return ""
 
 
+def _unfenced_lines(readme):
+    fence = None
+    for line in readme.splitlines():
+        marker = re.match(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip(" \t"):
+                fence = None
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = marker[1]
+            yield ""
+        else:
+            yield line
+
+
+def _readme_links(prose):
+    start = re.compile(r"(?i)(?<!!)\[([^\]\n]+)\]\(\s*(?:<(https://[^\s<>]+)>|(?=https://))")
+    end = re.compile(r'(?: "[^"\n]*")?\s*\)')
+    offset = 0
+    while match := start.search(prose, offset):
+        label, url = match.groups()
+        offset = pos = match.end()
+        if url is None:
+            # Only an unmatched ')' ends a bare destination.
+            depth = 0
+            while pos < len(prose) and not prose[pos].isspace():
+                if prose[pos] == "(":
+                    depth += 1
+                elif prose[pos] == ")":
+                    if not depth:
+                        break
+                    depth -= 1
+                pos += 1
+            if depth:
+                continue
+            url = prose[offset:pos]
+        if close := end.match(prose, pos):
+            offset = close.end()
+            yield label, url
+
+
 def discover(r, used, check):
     name = r["name"]
     if not eligible(r):
         return None
-    readme = readme_for(name)
+    readme = "\n".join(_unfenced_lines(readme_for(name)))
     meta = re.search(r"<!--\s*demo\s+(\{[^\n]{1,500}\})\s*-->", readme)
     try:
         data = json.loads(meta[1]) if meta else {}
@@ -350,8 +390,8 @@ def discover(r, used, check):
             return value
         return default
 
-    prose = re.sub(r"(?ms)^\s*(?:\x60{3}|~~~).*?^(?:\x60{3}|~~~)|<!--.*?-->|\x60[^\n\x60]*\x60", "", readme)
-    links = re.findall(r'(?i)(?<!!)\[([^\]\n]+)\]\(\s*<?(https://[^\s)>]+)>?(?: "[^"\n]*")?\s*\)', prose)
+    prose = re.sub(r"(?s)<!--.*?-->|`[^\n`]*`", "", readme)
+    links = _readme_links(prose)
     # Project-specific calls to action can link straight to the matching hosted demo.
     hosted = re.escape(f"https://{SITE}/{name}") + r"/?(?:[?#].*)?"
     urls = [html.unescape(link) for label, link in links
