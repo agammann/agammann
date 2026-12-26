@@ -23,9 +23,6 @@ OWNER = "agammann"
 API = f"https://api.github.com/users/{OWNER}"
 LIST = API + "/repos?type=owner&per_page=100&page="
 SITE = "project-demos.alx21.chatgpt.site"
-BLOCKED = {1485316752, 1485339176, 1485310628, 1421563445, 1412832914, 1414020357}
-ALIASES = {OWNER, "deadlinelens", "bootbudget", "botbudget", "easystreet",
-           "clearcell", "secondlook", "together", "togethergroupwaitlist"}
 CATEGORIES = {"Work & teams", "Accessibility", "Media & design", "AI & learning",
               "Data & files", "Code & testing", "Community & play"}
 START, END = "<!-- demos:start -->", "<!-- demos:end -->"
@@ -56,13 +53,13 @@ def plain(value):
 
 
 def excluded(name):
-    return re.sub("[^a-z0-9]", "", name.lower()) in ALIASES
+    return re.sub("[^a-z0-9]", "", name.lower()) == OWNER
 
 
 def eligible(r):
     return (r["owner"]["login"] == OWNER and r["visibility"] == "public"
             and r["private"] is False and r["fork"] is False
-            and slug(r["name"]) and r["id"] not in BLOCKED and not excluded(r["name"]))
+            and slug(r["name"]) and not excluded(r["name"]))
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -354,8 +351,12 @@ def discover(r, used, check):
         return default
 
     prose = re.sub(r"(?ms)^\s*(?:\x60{3}|~~~).*?^(?:\x60{3}|~~~)|<!--.*?-->|\x60[^\n\x60]*\x60", "", readme)
-    links = re.findall(r'(?i)(?<!!)\[(?:(?:live |open )?demo|try(?: [^\]\n]+)?)\]\(\s*<?(https://[^\s)>]+)>?(?: "[^"\n]*")?\s*\)', prose)
-    urls = [html.unescape(link) for link in links]
+    links = re.findall(r'(?i)(?<!!)\[([^\]\n]+)\]\(\s*<?(https://[^\s)>]+)>?(?: "[^"\n]*")?\s*\)', prose)
+    # Project-specific calls to action can link straight to the matching hosted demo.
+    hosted = re.escape(f"https://{SITE}/{name}") + r"/?(?:[?#].*)?"
+    urls = [html.unescape(link) for label, link in links
+            if re.fullmatch(r"(?:(?:live |open |interactive )?demo|try(?: .+)?)", label, re.I)
+            or re.fullmatch(hosted, link, re.I)]
     if r["homepage"]:
         urls.append(r["homepage"])
     if r["has_pages"]:
@@ -423,7 +424,7 @@ def reconcile(feed, repos, check):
 
 
 def update_readme(text, count):
-    pattern = (r"(?m)^" + re.escape(START) + r"\r?\n\*\*\[▶ Try all ([0-9]+) projects in your browser\]"
+    pattern = (r"(?m)^" + re.escape(START) + r"\r?\n\*\*\[▶ Try all ([0-9]+) demos in your browser\]"
                r"\(https://project-demos\.alx21\.chatgpt\.site/\)\*\* · No installation required\.\r?\n"
                + re.escape(END) + r"\r?$")
     match = re.search(pattern, text)

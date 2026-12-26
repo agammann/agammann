@@ -222,7 +222,7 @@
       "repo": "flo",
       "url": "https://project-demos.alx21.chatgpt.site/flo/",
       "name": "Flo",
-      "task": "Adjust an estimate and see what happens to margin",
+      "task": "Work through a fictional repair estimate, parts receipt and approval",
       "category": "Work & teams"
     },
     {
@@ -246,7 +246,7 @@
       "repo": "source-trail",
       "url": "https://project-demos.alx21.chatgpt.site/source-trail/",
       "name": "Source Trail",
-      "task": "Follow an answer back to its quoted passage",
+      "task": "Explore saved answers and their cited passages",
       "category": "AI & learning"
     },
     {
@@ -254,7 +254,7 @@
       "repo": "pocket-curator",
       "url": "https://project-demos.alx21.chatgpt.site/pocket-curator/",
       "name": "Pocket Curator",
-      "task": "Explore a miniature garden exhibit",
+      "task": "Navigate between miniature garden exhibits",
       "category": "Community & play"
     },
     {
@@ -318,7 +318,7 @@
       "repo": "elefun",
       "url": "https://project-demos.alx21.chatgpt.site/elefun/",
       "name": "Elefun",
-      "task": "Calculate the points for a multi-catch scoop",
+      "task": "Catch butterflies in a timed round against a computer opponent",
       "category": "Community & play"
     },
     {
@@ -326,7 +326,7 @@
       "repo": "hungryhippos",
       "url": "https://project-demos.alx21.chatgpt.site/hungryhippos/",
       "name": "Hungry Hippos",
-      "task": "Score a round and check the remaining marbles",
+      "task": "Catch marbles and compete against computer opponents",
       "category": "Community & play"
     },
     {
@@ -342,7 +342,7 @@
       "repo": "relay-webmcp",
       "url": "https://relay.alx21.chatgpt.site/",
       "name": "Relay",
-      "task": "Explore the example workspace",
+      "task": "Practice dependencies and approval without saving changes",
       "category": "Work & teams"
     },
     {
@@ -446,7 +446,7 @@
       "repo": "safe",
       "url": "https://safe.alx21.chatgpt.site/#example",
       "name": "Safe",
-      "task": "Explore the sample café WiFi report",
+      "task": "Compare fictional network conditions and the recorded café report",
       "category": "Code & testing"
     },
     {
@@ -544,6 +544,54 @@
       "name": "Not Hotdog",
       "task": "Try classifying a photo in the browser",
       "category": "AI & learning"
+    },
+    {
+      "id": 1485316752,
+      "repo": "boot-budget",
+      "url": "https://project-demos.alx21.chatgpt.site/boot-budget/",
+      "name": "Boot Budget",
+      "task": "Change image size and required-file checks",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1485310628,
+      "repo": "deadline-lens",
+      "url": "https://project-demos.alx21.chatgpt.site/deadline-lens/",
+      "name": "Deadline Lens",
+      "task": "Compare synthetic and recorded QNX timing traces",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1485339176,
+      "repo": "clearcell",
+      "url": "https://project-demos.alx21.chatgpt.site/clearcell/",
+      "name": "ClearCell",
+      "task": "Explore the workcell interlock and fault recovery",
+      "category": "Code & testing"
+    },
+    {
+      "id": 1421563445,
+      "repo": "easy-street",
+      "url": "https://project-demos.alx21.chatgpt.site/easy-street/",
+      "name": "Easy Street",
+      "task": "Build and inspect a short course from fictional reading",
+      "category": "AI & learning"
+    },
+    {
+      "id": 1412832914,
+      "repo": "second-look",
+      "url": "https://project-demos.alx21.chatgpt.site/second-look/",
+      "name": "Second Look",
+      "task": "Review fictional collectibles against your requirements",
+      "category": "Community & play"
+    },
+    {
+      "id": 1414020357,
+      "repo": "together-group-waitlist",
+      "url": "https://project-demos.alx21.chatgpt.site/together-group-waitlist/",
+      "name": "Together",
+      "task": "Find a simulated group booking across acceptable dates",
+      "category": "Work & teams"
     }
   ]
 }

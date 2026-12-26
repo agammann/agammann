@@ -22,7 +22,7 @@ def demo(i):
 
 
 def feed():
-    return dict(version=1, demos=[demo(i) for i in range(1, 69)])
+    return dict(version=1, demos=[demo(i) for i in range(1, 75)])
 
 
 README = (s.ROOT / "README.md").read_bytes().decode()
@@ -42,8 +42,8 @@ class SyncTests(unittest.TestCase):
                 s.validate(data)
 
     def test_add_and_repeat(self):
-        repos = {i: repo(i) for i in range(1, 70)}
-        md = """[Live demo](https://new.example.org/?x=1&amp;y=2#run)
+        repos = {i: repo(i) for i in range(1, 76)}
+        md = """[Interactive demo](https://new.example.org/?x=1&amp;y=2#run)
 <!-- demo {"name":"Studio","task":"Mix two tracks","category":"Media & design"} -->"""
         with TemporaryDirectory() as directory, patch.object(s, "snapshot", return_value=repos), \
                 patch.object(s, "readme_for", return_value=md) as raw, \
@@ -51,20 +51,20 @@ class SyncTests(unittest.TestCase):
             root = Path(directory)
             catalog, profile = root / "demos.json", root / "README.md"
             catalog.write_bytes(s.encode(feed()))
-            original = "🌈\r\n" + s.update_readme(README, 68) + "\nOther changes\n"
+            original = "🌈\r\n" + s.update_readme(README, 74) + "\nOther changes\n"
             profile.write_bytes(original.encode())
             s.sync(root)
             rows = json.loads(catalog.read_bytes())["demos"]
-            self.assertEqual(rows[:68], feed()["demos"])
-            self.assertEqual(len(rows), 69)
-            self.assertEqual(rows[-1], dict(id=69, repo="project-69", name="Studio",
+            self.assertEqual(rows[:74], feed()["demos"])
+            self.assertEqual(len(rows), 75)
+            self.assertEqual(rows[-1], dict(id=75, repo="project-75", name="Studio",
                                            task="Mix two tracks", category="Media & design",
                                            url="https://new.example.org/?x=1&y=2#run"))
-            self.assertEqual(profile.read_bytes(), original.replace("all 68", "all 69").encode())
+            self.assertEqual(profile.read_bytes(), original.replace("all 74", "all 75").encode())
             with patch.object(Path, "write_bytes", side_effect=AssertionError):
                 s.sync(root)
-            raw.assert_called_once_with("project-69")
-            checker.return_value.assert_called_once()
+            raw.assert_called_once_with("project-75")
+            checker.return_value.assert_called_once_with(rows[-1]["url"], "project-75")
 
     def test_markers(self):
         for damaged in [README.replace(s.START, ""), README + s.END, README.replace(s.END, "bad"),
@@ -78,13 +78,14 @@ class SyncTests(unittest.TestCase):
         result = s.reconcile(feed(), {1: repo(1, "NewName")}, check)
         self.assertEqual(result["demos"], [dict(demo(1), repo="NewName")])
 
-    def test_exclusions(self):
-        for name in ["agammann", "DEADLINE_LENS", "boot-budget", "bot.BUDGET", "easy-street",
+    def test_eligibility(self):
+        for name in ["DEADLINE_LENS", "boot-budget", "bot.BUDGET", "easy-street",
                      "clearcell", "second.look", "Together", "together_group_WAITLIST"]:
-            self.assertFalse(s.eligible(repo(1, name)))
-        for i in s.BLOCKED:
-            self.assertFalse(s.eligible(repo(i, "renamed")))
-        for r in [repo(1, private=True), repo(1, visibility="internal"), repo(1, fork=True),
+            self.assertTrue(s.eligible(repo(1, name)))
+        for i in [1485316752, 1485339176, 1485310628, 1421563445, 1412832914, 1414020357]:
+            self.assertTrue(s.eligible(repo(i, "renamed")))
+        for r in [repo(1, s.OWNER), repo(1, s.OWNER.upper()), repo(1, private=True),
+                  repo(1, visibility="internal"), repo(1, fork=True),
                   repo(1, "json", owner={"login": "serde-rs"})]:
             self.assertFalse(s.eligible(r))
 
@@ -94,7 +95,7 @@ class SyncTests(unittest.TestCase):
         user = dict(records[0]["owner"], public_repos=103)
         with patch.object(s, "read_public", side_effect=[json.dumps(x) for x in
                           (user, records[:100], records[100:])]) as api:
-            self.assertEqual(s.snapshot(), {101: records[100]})
+            self.assertEqual(s.snapshot(), {r["id"]: r for r in records[100:]})
             self.assertEqual([c.args[0] for c in api.call_args_list],
                              [s.API] + [f"{s.API}/repos?type=owner&per_page=100&page={n}" for n in (1, 2)])
         for bad in [[], records[-2:], [records[1]] * 3, {"message": "rate limited"},
@@ -111,17 +112,30 @@ class SyncTests(unittest.TestCase):
                 s.sync(s.ROOT)
 
     def test_candidates_and_fallback(self):
-        check = Mock(side_effect=["HTTP 404", "no controls", "ok"])
+        check = Mock(side_effect=["HTTP 404", "no controls", "no controls", "ok"])
         md = """[Docs](https://docs.example.org/)
-[Try this tool](https://app.example.org/)
+[Interactive demo](https://localhost/)
+[Live demo](https://static.example.org/)
+[Try the interactive browser preview](https://app.example.org/)
 <!-- demo {"task":"<markup>","category":"Other"} -->"""
         with patch.object(s, "readme_for", return_value=md):
             row = s.discover(repo(9, homepage="https://other.example.org/", has_pages=True), set(), check)
         self.assertEqual([c.args[0] for c in check.call_args_list],
-                         ["https://app.example.org/", "https://other.example.org/",
+                         ["https://static.example.org/", "https://app.example.org/", "https://other.example.org/",
                           "https://agammann.github.io/project-9/"])
         self.assertEqual(row["category"], "Code & testing")
         self.assertEqual(row["task"], "Try project-9 in your browser")
+
+    def test_custom_label_for_own_directory_demo(self):
+        url = f"https://{s.SITE}/boot-budget/"
+        md = f"""[Related project]({url.rstrip('/')}-extra/)
+![Screenshot]({url}#image)
+[Compare build sizes]({url})"""
+        check = Mock(return_value="ok")
+        with patch.object(s, "readme_for", return_value=md):
+            row = s.discover(repo(1485316752, "boot-budget"), set(), check)
+        self.assertEqual(row["url"], url)
+        check.assert_called_once_with(url, "boot-budget")
 
     def test_no_demo_or_duplicate(self):
         with patch.object(s, "readme_for", return_value="[Screenshot](https://some.example.org/)"):
@@ -247,7 +261,7 @@ class BrowserTests(unittest.TestCase):
             address.assert_called_once()
             for url in ["https://agammann.github.io/BOOT-Budget/",
                         "https://raw.githubusercontent.com/serde-rs/json/master/README.md",
-                        "https://project-demos.alx21.chatgpt.site/second-look/"]:
+                        f"https://{s.SITE}/{s.OWNER}/"]:
                 with self.assertRaises(ValueError):
                     s.fetch(url, "new")
             address.assert_called_once()
@@ -268,6 +282,8 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(client.request.call_args.args, ("GET", "/?q=a"))
             self.assertEqual(body["headers"], {"content-type": "text/html"})
             self.assertTrue(final.endswith("#part"))
+            url = f"https://{s.SITE}/second-look/"
+            self.assertEqual(s.document(url, "second-look")[0], url)
 
     def test_response(self):
         for bad in [ValueError("HTTP 404"), dict(headers={"content-type": "image/png"})]:

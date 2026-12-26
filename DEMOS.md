@@ -1,6 +1,6 @@
 # Project demos
 
-The [directory](https://project-demos.alx21.chatgpt.site/) reads [demos.json](https://raw.githubusercontent.com/agammann/agammann/main/demos.json) from the profile's main branch. The workflow never builds or deploys a project.
+The [GitHub profile](https://github.com/agammann) counts the same demos that the [directory](https://project-demos.alx21.chatgpt.site/) reads from [demos.json](./demos.json) on `main`. The [Sync demos workflow](https://github.com/agammann/agammann/actions/workflows/sync-demos.yml) checks for new projects every six hours. It updates the catalog and profile count together. Host each demo before linking it.
 
 ## Add a demo
 
@@ -12,17 +12,21 @@ The [directory](https://project-demos.alx21.chatgpt.site/) reads [demos.json](ht
    <!-- demo {"name":"Studio","task":"Mix two tracks","category":"Media & design"} -->
    ```
 
-3. Check the **Sync demos** run under Actions. It runs at 00:23, 06:23, 12:23 and 18:23 UTC, on changes to its scripts or workflow on main, or manually on main. New projects need no profile edits. Fix a broken link or app in the project and the next run retries it.
+3. Wait for the next sync or choose **Actions → Sync demos → Run workflow** on `main`. It is scheduled for 00:23, 06:23, 12:23 and 18:23 UTC and also runs on changes to its scripts or workflow on `main`. No profile edit is needed. If the demo fails validation, fix it in the project and the next run will retry it.
 
-The sync tries inline Markdown links labeled **Demo**, **Open demo**, **Live demo** or **Try …** in order, then the About website, then the standard project URL if GitHub Pages is enabled. Use a direct, public URL with no credentials. A signed-out visitor should see meaningful controls with working event handlers. Avoid landing pages, documentation, downloads and login prompts.
+The sync tries inline Markdown links in README order. It recognizes **Demo**, **Open demo**, **Live demo**, **Interactive demo** and **Try …**. A link to `https://project-demos.alx21.chatgpt.site/<repo>/` can use any label when the path matches the repository name. The sync then tries the About website and the standard project URL if GitHub Pages is enabled.
+
+Use a direct, public URL with no credentials. A signed-out visitor should see meaningful controls with working event handlers. Avoid landing pages, documentation, downloads and login prompts.
 
 Use a unique display name and a short action for the task. Keep both free of surrounding spaces, angle brackets, control characters and bidirectional formatting. If a name collides regardless of case, the sync tries the slug, then a numbered variant. A slug must contain a letter or digit. Choose **Work & teams**, **Accessibility**, **Media & design**, **AI & learning**, **Data & files**, **Code & testing** or **Community & play**. Missing or invalid fields fall back to the repository slug, “Try *slug* in your browser” and **Code & testing**.
 
 ## What gets updated
 
-The UTF-8 version 1 feed contains an ordered `demos` array. Each row has a positive numeric GitHub `id`, case-preserved `repo`, absolute HTTPS `url`, `name`, `task` and `category`. The first 68 rows came from the signed-out index with SHA-256 `ebcfb99bd3fb4828e246ca8a398ac74e613a24f6878829fd3a49b6ebbeb507fb`.
+The UTF-8 version 1 feed contains an ordered `demos` array. Each row has a positive numeric GitHub `id`, case-preserved `repo`, absolute HTTPS `url`, `name`, `task` and `category`. The directory loads this feed on each visit. If both GitHub endpoints are unavailable, it shows the static copy bundled with the site.
 
-Each run checks every page against the public owner count and pagination. Rate limits, malformed data or gaps stop the sync. Only public originals qualify. The profile, forks and the six excluded projects are filtered before discovery by name, aliases and stable IDs. A removal requires two matching snapshots. Renames update the slug by ID. Existing order, display text and URLs stay curated. To change an already listed demo, edit its row in `demos.json`. New entries append in listing order. Keep both README marker lines and the enclosed paragraph intact. Only the number changes.
+Each run checks every page against the public owner count and pagination. Rate limits, malformed data or gaps in the repository list stop the sync. Only original public projects qualify. The profile repository itself and forks are skipped. A removal requires two matching snapshots. Renames update the slug by ID.
+
+Existing order, display text and URLs stay curated. To change an already listed demo, edit its row in `demos.json`. New entries append in listing order. Keep both README marker lines and the enclosed paragraph intact. Only the number changes.
 
 ## Monthly checklist
 
